@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZEDDY — your BAIP expert. A copilot that walks you from a Datasphere replication flow to a live OData URL, ready for Microsoft Fabric.">
+  <title>ZEDDY — Datasphere to Fabric Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="zeddy.css?v=1">
+  <link rel="stylesheet" href="zeddy-bot.css?v=1">
+</head>
+<body>
+
+  <div class="btp-container" id="zeddy-app-root">
+
+    <aside class="btp-sidebar">
+      <div class="btp-brand">
+        <span class="btp-brand-sda">— EDDYFI —</span>
+        <span class="btp-brand-title">ZEDDY</span>
+      </div>
+
+      <div class="zeddy-launch-btn" id="btn-open-zeddy">
+        <div class="zeddy-avatar idle" id="zeddy-btn-avatar"><div class="visor"></div><div class="chin"></div><div class="zeddy-ping"></div></div>
+        <div class="zeddy-btn-text">
+          <span class="zeddy-btn-title">ZEDDY</span>
+          <span class="zeddy-btn-sub">your BAIP expert &middot; powered by Claude</span>
+        </div>
+      </div>
+
+      <div class="btp-navigation-accordion">
+        <div class="accordion-section">
+          <div class="accordion-header label-projects">Task</div>
+          <div class="project-dropdown-container">
+            <div class="project-selector"><i class="fa-solid fa-caret-down"></i> <span id="project-selector-text">No task yet</span></div>
+            <div class="accordion-sub-menu">
+              <div class="menu-accordion active">
+                <div class="menu-accordion-title"><i class="fa-solid fa-chevron-down"></i> Build</div>
+                <div class="menu-accordion-items">
+                  <a href="#" class="sidebar-item pending" id="nav-connect" data-screen="connect"><span class="dot-indent"></span> Connect to Datasphere</a>
+                  <a href="#" class="sidebar-item pending" id="nav-browse" data-screen="browse"><span class="dot-indent"></span> Find or Build a View</a>
+                </div>
+              </div>
+              <div class="menu-accordion">
+                <div class="menu-accordion-title"><i class="fa-solid fa-chevron-right"></i> Secure</div>
+                <div class="menu-accordion-items hidden">
+                  <a href="#" class="sidebar-item pending" id="nav-expose" data-screen="expose"><span class="dot-indent"></span> Expose for Consumption</a>
+                  <a href="#" class="sidebar-item pending" id="nav-oauth" data-screen="oauth"><span class="dot-indent"></span> OAuth Technical User</a>
+                </div>
+              </div>
+              <div class="menu-accordion">
+                <div class="menu-accordion-title"><i class="fa-solid fa-chevron-right"></i> Consume</div>
+                <div class="menu-accordion-items hidden">
+                  <a href="#" class="sidebar-item pending" id="nav-consume" data-screen="consume"><span class="dot-indent"></span> Get the OData URL</a>
+                </div>
+              </div>
+              <div class="menu-accordion">
+                <div class="menu-accordion-title"><i class="fa-solid fa-chevron-right"></i> Export</div>
+                <div class="menu-accordion-items hidden">
+                  <a href="#" class="sidebar-item pending" id="nav-export" data-screen="export"><span class="dot-indent"></span> Export to Fabric</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btp-sidebar-footer">
+        <span class="dot-active green"></span> ZEDDY Brain Online
+      </div>
+    </aside>
+
+    <main class="btp-main">
+      <header class="btp-header">
+        <div class="user-profile-badge">
+          <div class="profile-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+          <div class="profile-info">
+            <span class="user-name">Guest</span>
+            <span class="user-role">Data Integration</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search spaces, views, OData URLs...">
+          </div>
+          <button class="header-icon-btn"><i class="fa-solid fa-download"></i></button>
+          <button class="header-icon-btn"><i class="fa-solid fa-bell"></i></button>
+          <div class="dropdown-project-badge"><span id="project-badge-text">No task</span><i class="fa-solid fa-chevron-down"></i></div>
+          <button class="btn btn-sm btn-outline-gold" id="btn-restart-header"><i class="fa-solid fa-rotate-left"></i> Start Over</button>
+        </div>
+      </header>
+
+      <section class="btp-content">
+
+        <div class="btp-status-card">
+          <div class="card-header-compact">Status</div>
+          <div class="stepper-horizontal">
+            <div class="step active" id="step-node-connect">
+              <div class="step-circle"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+              <span class="step-label">Connect</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-node-build">
+              <div class="step-circle">2</div>
+              <span class="step-label">Build</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-node-secure">
+              <div class="step-circle">3</div>
+              <span class="step-label">Secure</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-node-consume">
+              <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+              <span class="step-label">Consume</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btp-workspace-panel">
+
+          <!-- LANDING -->
+          <div class="btp-screen active" id="screen-landing">
+            <div class="zeddy-landing">
+              <div class="zeddy-avatar lg idle"><div class="visor"></div><div class="chin"></div></div>
+              <div>
+                <h1 id="landing-greeting">Hi! I'm ZEDDY.</h1>
+                <p>Your BAIP expert for SAP Datasphere &rarr; Microsoft Fabric. I'll walk you from a replication flow to a live, exposed OData URL &mdash; screenshots included, no guesswork. What would you like to do?</p>
+              </div>
+              <div class="zeddy-choices">
+                <div class="zeddy-chip primary" id="btn-start-guided">Guide me from a Replication Flow</div>
+                <div class="zeddy-chip primary" id="btn-start-browse">Browse my existing views</div>
+                <div class="zeddy-chip ghost" id="btn-open-catalog-shortcut">Open the OData catalog</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: CONNECT -->
+          <div class="btp-screen" id="screen-connect">
+            <div class="panel-title-row"><h2>Connect to SAP Datasphere</h2><span style="font-size:0.72rem;color:var(--z-text-muted-dark);font-weight:600;">ZEDDY never asks for your password &mdash; it guides you through the real Datasphere UI</span></div>
+            <div style="padding:26px 32px; overflow-y:auto; flex-grow:1;">
+              <div class="form-grid-btp" style="margin-bottom:20px;">
+                <div class="form-group-btp">
+                  <label>Tenant URL</label>
+                  <input type="text" class="btp-input" id="conn-tenant" value="https://eddyfi-ds-qa.ca10.hcs.cloud.sap">
+                </div>
+                <div class="form-group-btp">
+                  <label>Space</label>
+                  <input type="text" class="btp-input" id="conn-space" value="MACTEST">
+                </div>
+              </div>
+              <div class="mock-note"><i class="fa-solid fa-shield-halved"></i> No credentials are captured here. ZEDDY only needs your tenant URL and space name to build the right links and screenshots &mdash; the actual clicks (and any secrets) stay in your own Datasphere browser session.</div>
+              <div class="conn-test-row">
+                <button class="btn-btp-action-solid" id="btn-test-connection"><i class="fa-solid fa-plug-circle-check"></i> Test Connection</button>
+                <div class="conn-status" id="conn-test-status" style="display:none;"></div>
+                <button class="link-btn" id="btn-simulate-fail">simulate a connection issue</button>
+              </div>
+            </div>
+            <footer class="btp-panel-footer">
+              <button class="btn-btp btn-btp-cancel" id="btn-connect-cancel">Cancel</button>
+              <button class="btn-btp btn-btp-gold" id="btn-save-connection" disabled>Save &amp; Continue <i class="fa-solid fa-chevron-right"></i></button>
+            </footer>
+          </div>
+
+          <!-- SCREEN: FIND OR BUILD A VIEW -->
+          <div class="btp-screen" id="screen-browse">
+            <div class="panel-title-row">
+              <h2>Find or Build a View</h2>
+              <div class="panel-controls">
+                <button class="btn-btp-action-solid" id="btn-guide-replication"><i class="fa-solid fa-diagram-project"></i> Guide me: build from a Replication Flow</button>
+              </div>
+            </div>
+            <div class="conn-banner" id="browse-conn-banner"><i class="fa-solid fa-circle-check"></i> <span></span></div>
+            <div class="btp-table-container">
+              <table class="btp-table">
+                <thead><tr><th>View</th><th>Released</th><th>Exposed for Consumption</th><th></th></tr></thead>
+                <tbody id="view-tbody"></tbody>
+              </table>
+            </div>
+            <footer class="btp-panel-footer">
+              <button class="btn-btp btn-btp-cancel" id="btn-back-to-connect"><i class="fa-solid fa-chevron-left"></i> Back</button>
+              <button class="btn-btp btn-btp-gold" id="btn-continue-to-expose" disabled>Continue <i class="fa-solid fa-chevron-right"></i></button>
+            </footer>
+          </div>
+
+          <!-- SCREEN: EXPOSE FOR CONSUMPTION -->
+          <div class="btp-screen" id="screen-expose" style="overflow-y:auto;">
+            <div class="panel-title-row"><h2>Expose <span id="expose-view-name">the view</span> for Consumption</h2></div>
+            <div style="padding:22px 24px;">
+              <div class="mock-note"><i class="fa-solid fa-toggle-on"></i> In the view editor's right-hand panel, flip <b>Expose for Consumption</b> to <b>On</b>. This is what makes the view queryable over OData once it's deployed.</div>
+              <div class="guide-shot-wrap" style="margin-left:0;max-width:520px;">
+                <img src="assets/03-expose-toggle.png" alt="Expose for Consumption toggle" data-lightbox="1">
+                <div class="guide-shot-cap"><i class="fa-solid fa-camera"></i> The toggle, in the view outline panel</div>
+              </div>
+              <div class="guide-shot-wrap" style="margin-left:0;max-width:520px;margin-top:14px;">
+                <img src="assets/05-expose-for-consumption.png" alt="Expose for Consumption confirmation" data-lightbox="1">
+                <div class="guide-shot-cap"><i class="fa-solid fa-camera"></i> Deploy, then confirm it shows as exposed</div>
+              </div>
+              <div class="mock-note tip-danger"><i class="fa-solid fa-triangle-exclamation"></i> <b>Easy to miss:</b> the consumption API only serves objects in <b>Released</b> state. An exposed-but-Draft view will still 403 on the OData call &mdash; set <b>Release State &rarr; Released</b> too (Data Builder toolbar, next to Deploy). This is a one-way action: a released object must keep a stable structure until formally deprecated.</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+                <input type="checkbox" id="expose-toggle-cb" style="width:16px;height:16px;accent-color:var(--z-orange);">
+                <label for="expose-toggle-cb" style="font-size:0.84rem;font-weight:600;">I've switched Expose for Consumption &rarr; On</label>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+                <input type="checkbox" id="release-toggle-cb" style="width:16px;height:16px;accent-color:var(--z-orange);">
+                <label for="release-toggle-cb" style="font-size:0.84rem;font-weight:600;">I've set Release State &rarr; Released and deployed</label>
+              </div>
+            </div>
+            <footer class="btp-panel-footer">
+              <button class="btn-btp btn-btp-cancel" id="btn-back-to-browse"><i class="fa-solid fa-chevron-left"></i> Back</button>
+              <button class="btn-btp btn-btp-gold" id="btn-continue-to-oauth" disabled>Continue <i class="fa-solid fa-chevron-right"></i></button>
+            </footer>
+          </div>
+
+          <!-- SCREEN: OAUTH TECHNICAL USER -->
+          <div class="btp-screen" id="screen-oauth" style="overflow-y:auto;">
+            <div class="panel-title-row"><h2>Create a Technical User &amp; Assign Space Access</h2></div>
+            <div style="padding:22px 24px;">
+              <div class="mock-note"><i class="fa-solid fa-route"></i> <b>System Configuration &rarr; App Integration &rarr; OAuth Clients &rarr; Add.</b> Set <b>Purpose</b> to <b>Technical User</b>. <span style="font-weight:800;">Not</span> "API Access" (built for SCIM/SAC, will 403 on data reads) and <span style="font-weight:800;">not</span> "Interactive Usage" (needs a live user login).</div>
+              <div class="guide-shot-wrap" style="margin-left:0;max-width:520px;">
+                <img src="assets/06-new-oauth-client-dialog.png" alt="New OAuth Client dialog" data-lightbox="1">
+                <div class="guide-shot-cap"><i class="fa-solid fa-camera"></i> The OAuth client dialog &mdash; set Purpose to Technical User</div>
+              </div>
+
+              <div class="form-grid-btp" style="margin:18px 0;max-width:520px;">
+                <div class="form-group-btp"><label>OAuth Client Name</label><input type="text" class="btp-input" id="oauth-client-name" value="ZEDDY_FABRIC_OAUTH"></div>
+                <div class="form-group-btp"><label>Technical User ID</label><input type="text" class="btp-input" id="oauth-tech-user-id" value="ZEDDY001"></div>
+              </div>
+
+              <div class="mock-note tip-success"><i class="fa-solid fa-circle-check"></i> On the OAuth client itself, under <b>Roles</b>, assign the scoped role for your space (e.g. <code>MACTEST</code>). This is the step that actually grants the technical user read access &mdash; the OAuth client's own "Data Access" scope alone is not enough.</div>
+              <div class="guide-shot-wrap" style="margin-left:0;max-width:520px;">
+                <img src="assets/08-technical-user-role-assignment.png" alt="Technical user with scoped role assigned" data-lightbox="1">
+                <div class="guide-shot-cap"><i class="fa-solid fa-circle-check" style="color:#23c17a;"></i> This is the working configuration &mdash; Technical User + space role, in one place</div>
+              </div>
+
+              <div class="form-grid-btp" style="margin:18px 0;max-width:520px;">
+                <div class="form-group-btp"><label>Space Role to Assign</label>
+                  <select class="btp-input" id="oauth-space-role"><option>MACTEST</option></select>
+                </div>
+              </div>
+
+              <button class="btn-btp-action-outline" id="btn-view-scoped-roles"><i class="fa-solid fa-users-gear"></i> See where scoped roles live (Security &rarr; Roles)</button>
+              <div id="scoped-roles-host"></div>
+
+              <div class="conn-test-row">
+                <button class="btn-btp-action-solid" id="btn-create-oauth"><i class="fa-solid fa-key"></i> Simulate: Create Client &amp; Assign Role</button>
+                <div class="conn-status" id="oauth-test-status" style="display:none;"></div>
+              </div>
+            </div>
+            <footer class="btp-panel-footer">
+              <button class="btn-btp btn-btp-cancel" id="btn-back-to-expose"><i class="fa-solid fa-chevron-left"></i> Back</button>
+              <button class="btn-btp btn-btp-gold" id="btn-continue-to-consume" disabled>Continue <i class="fa-solid fa-chevron-right"></i></button>
+            </footer>
+          </div>
+
+          <!-- SCREEN: GET THE ODATA URL -->
+          <div class="btp-screen" id="screen-consume" style="overflow-y:auto;">
+            <div class="panel-title-row"><h2>Retrieve the OData URL</h2></div>
+            <div style="padding:22px 24px;">
+              <div class="url-pill-row">
+                <code id="consume-url-text">&mdash;</code>
+                <button class="btn-btp-action-outline" id="btn-copy-odata-url"><i class="fa-solid fa-copy"></i> Copy</button>
+              </div>
+
+              <div class="snippet-tabs" id="consume-snippet-tabs">
+                <button type="button" class="active" data-tab="json">JSON preview</button>
+                <button type="button" data-tab="xml">XML metadata</button>
+                <button type="button" data-tab="curl">cURL</button>
+              </div>
+              <pre class="code-snippet-pre" id="consume-snippet-host"></pre>
+
+              <div class="guide-shot-wrap" style="margin-left:0;max-width:520px;">
+                <img src="assets/12-odata-request-result.png" alt="OData request result" data-lightbox="1">
+                <div class="guide-shot-cap"><i class="fa-solid fa-camera"></i> What a successful 200 looks like</div>
+              </div>
+
+              <div class="mock-note"><i class="fa-solid fa-wand-magic-sparkles"></i> This preview uses the real field shape ZEDDY validated against <code>V_SALESORDERITEM_FABRICS</code> &mdash; your own view will differ, but the request/response mechanics are identical.</div>
+            </div>
+            <footer class="btp-panel-footer">
+              <button class="btn-btp btn-btp-cancel" id="btn-back-to-oauth"><i class="fa-solid fa-chevron-left"></i> Back</button>
+              <button class="btn-btp btn-btp-gold" id="btn-approve-odata">Looks good &mdash; Approve <i class="fa-solid fa-check"></i></button>
+            </footer>
+          </div>
+
+          <!-- SCREEN: EXPORT TO FABRIC -->
+          <div class="btp-screen" id="screen-export">
+            <div class="panel-title-row"><h2>Export to Microsoft Fabric</h2></div>
+            <div class="export-row">
+              <button class="btn-export primary" id="btn-download-py"><i class="fa-solid fa-file-code"></i> Download Python script</button>
+              <button class="btn-export" id="btn-copy-curl"><i class="fa-solid fa-terminal"></i> Copy cURL snippet</button>
+              <button class="btn-export" id="btn-download-conn-json"><i class="fa-solid fa-plug"></i> Download REST connection (.json)</button>
+              <button class="btn-export" id="btn-copy-pivot"><i class="fa-solid fa-table-cells"></i> Copy Power Query (Pivot/Excel)</button>
+            </div>
+            <div class="panel-title-row" style="border-top:1px solid var(--z-border-light);"><h2 style="font-size:0.95rem;">OData Catalog &mdash; ready for consumption</h2></div>
+            <div class="catalog-grid" id="export-catalog-grid"></div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== ZEDDY PERSISTENT DOCK ==================== -->
+  <div class="zeddy-dock hidden" id="zeddy-dock">
+    <div class="zeddy-avatar idle" id="zeddy-dock-avatar"><div class="visor"></div><div class="chin"></div></div>
+    <div class="zeddy-dock-label"><span class="status-dot"></span><span id="zeddy-dock-label-text">Ask ZEDDY</span></div>
+  </div>
+
+  <!-- ==================== ZEDDY CHAT DRAWER ==================== -->
+  <div class="zeddy-drawer pos-right" id="zeddy-drawer">
+    <div class="zeddy-drawer-resize" id="zeddy-drawer-resize" title="Drag to resize"></div>
+    <div class="zeddy-drawer-header">
+      <div class="zeddy-avatar idle" id="zeddy-drawer-avatar"><div class="visor"></div><div class="chin"></div></div>
+      <div class="who"><b>ZEDDY</b><span>Datasphere &rarr; Fabric Copilot</span></div>
+      <button class="zeddy-drawer-close" id="zeddy-drawer-position" title="Panel position: right (click to change)"><i class="fa-solid fa-arrows-left-right"></i></button>
+      <button class="zeddy-drawer-close" id="zeddy-drawer-minimize" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+      <button class="zeddy-drawer-close" id="zeddy-drawer-fullscreen" title="Toggle fullscreen"><i class="fa-solid fa-expand"></i></button>
+      <button class="zeddy-drawer-close" id="zeddy-drawer-close" title="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="zeddy-drawer-body" id="zeddy-drawer-body"></div>
+    <div class="zeddy-drawer-composer">
+      <input type="text" id="zeddy-drawer-input" placeholder="Ask ZEDDY — try 'what's my odata url'">
+      <button id="zeddy-drawer-send"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- ==================== GENERIC MODAL ==================== -->
+  <div class="zeddy-modal-overlay hidden" id="zeddy-modal-overlay">
+    <div class="zeddy-modal">
+      <div class="zeddy-modal-head"><h4 id="zeddy-modal-title">Title</h4><button id="zeddy-modal-close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="zeddy-modal-body" id="zeddy-modal-body"></div>
+      <div class="zeddy-modal-foot" id="zeddy-modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- ==================== IMAGE LIGHTBOX (for guide screenshots) ==================== -->
+  <div class="guide-lightbox hidden" id="guide-lightbox"><img id="guide-lightbox-img" src="" alt="Guide screenshot, enlarged"></div>
+
+  <div class="notification-container" id="toast-container"></div>
+  <script src="zeddy.js?v=1"></script>
+</body>
+</html>
