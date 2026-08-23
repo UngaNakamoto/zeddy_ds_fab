@@ -36,7 +36,8 @@ ZEDY1/
 ├── datasphere_export_odata.py    # standalone CLI: list/fetch registered OData views
 ├── test_odata.sh                 # quick bash smoke test (curl-only)
 ├── db/, srv/, package.json       # CAP project shell — reserved for a future backend service
-└── ZEDDY-TDD.md                  # this document
+└── documents/
+    └── ZEDDY-TDD.md               # this document
 ```
 
 **Why static/client-side:** the same reasoning as any pre-sales walkthrough build — it needs to run anywhere, demo without a backend, and never touch real credentials. ZEDDY never asks for a Datasphere password; the "Connect" step only captures the tenant URL and space name to build correct links.
@@ -53,28 +54,28 @@ This is the actual sequence of clicks, verified live. Each step below is one ZED
 
 Open your space's **Data Builder** and locate the replication flow or table you want a view from.
 
-![Data Builder canvas](app/view.PNG)
+![Data Builder canvas](../app/view.PNG)
 
 Right-click the node (or drag it onto a new View object) and choose **New View**; give it a technical name.
 
-![Creating a view](app/create.PNG)
+![Creating a view](../app/create.PNG)
 
 ### 4.2 Expose for Consumption — and Release
 
 In the view editor's right-hand panel, flip **Expose for Consumption** to **On**.
 
-![Expose for Consumption toggle](app/toggle.PNG)
-![Expose toggle, detail view](app/togg2.PNG)
+![Expose for Consumption toggle](../app/toggle.PNG)
+![Expose toggle, detail view](../app/togg2.PNG)
 
 > **Pitfall — easy to miss:** the consumption API only serves objects in **Released** state. An exposed-but-Draft view still returns `403 Forbidden` on the OData call. Set **Release State → Released** and redeploy — this is a one-way action; a released object's structure must stay stable until formally deprecated with a successor object.
 
-![Confirming exposed + deployed](app/expose%20for%20consumption.PNG)
+![Confirming exposed + deployed](../app/expose%20for%20consumption.PNG)
 
 ### 4.3 Create an OAuth client — Purpose must be "Technical User"
 
 Go to **System Configuration → App Integration → OAuth Clients → Add**.
 
-![New OAuth Client dialog](app/rediret.PNG)
+![New OAuth Client dialog](../app/rediret.PNG)
 
 > **Pitfall — the one that costs the most time:** the **Purpose** dropdown offers three options. Only one works for server-to-server data reads:
 > - ❌ **Interactive Usage** (Authorization Code grant) — needs a live user login, not usable for `client_credentials`.
@@ -83,29 +84,29 @@ Go to **System Configuration → App Integration → OAuth Clients → Add**.
 
 If you're choosing an **Access** scope on an API Access client (the wrong path above), this is what that scope picker looks like — shown here only so it's recognizable, not because it's the route to take:
 
-![OAuth access scopes checklist](app/whattoputhereOauth.PNG)
+![OAuth access scopes checklist](../app/whattoputhereOauth.PNG)
 
 ### 4.4 Assign the technical user to the space's scoped role — on the client itself
 
 This is the step people miss even after picking "Technical User" correctly: creating the client is not enough. On the OAuth client's own edit screen, under **Roles**, assign the scoped role for your target space (e.g. `MACTEST`). This is what actually grants read access — the client's own "Data Access" scope alone is not sufficient.
 
-![Technical user with space role assigned — the working configuration](app/assigned%20role%20to%20z.PNG)
+![Technical user with space role assigned — the working configuration](../app/assigned%20role%20to%20z.PNG)
 
 For reference, scoped roles live under **Security → Roles**, one auto-generated per space:
 
-![Scoped roles list](app/scoped%20roles.PNG)
+![Scoped roles list](../app/scoped%20roles.PNG)
 
 Opening a scoped role's **Users** tab shows current members — note that an OAuth "API Access" client's technical identity will **not** appear here as an addable user; only "Technical User"-purpose clients do:
 
-![Scoped role Users tab](app/users.PNG)
+![Scoped role Users tab](../app/users.PNG)
 
 The role's **Task** tab shows its underlying Create/Read/Update/Delete privilege matrix, for reference:
 
-![Scoped role task matrix](app/mactets.PNG)
+![Scoped role task matrix](../app/mactets.PNG)
 
 > **Pitfall — a dead end worth naming:** `Security → Users → Create User` is a wizard for provisioning **human** accounts (it requires an email tied to an identity provider). It is *not* how a Technical User's space access gets granted, and creating one here does not connect to your OAuth client. Skip it for this flow.
 
-![The Create User wizard — not the right tool for this](app/userid.PNG)
+![The Create User wizard — not the right tool for this](../app/userid.PNG)
 
 ### 4.5 Call the OData endpoint
 
@@ -116,8 +117,8 @@ GET {tenant}/api/v1/datasphere/consumption/relational/{SPACE}/{VIEW}/{VIEW}
 Authorization: Bearer {access_token}
 ```
 
-![A successful request](app/odata%20request%20now%20appears.PNG)
-![Sample output](app/output.PNG)
+![A successful request](../app/odata%20request%20now%20appears.PNG)
+![Sample output](../app/output.PNG)
 
 ## 5. Using the ZEDDY App
 
